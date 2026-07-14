@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0f7a4a" />
+    <meta name="description" content="GongyiChuren 的个人介绍与入口门户" />
+    <title>GongyiChuren · Home</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f6faf7;
+        --bg-2: #eef7f1;
+        --ink: #122018;
+        --muted: #5d7266;
+        --line: rgba(18, 32, 24, 0.08);
+        --green: #0f7a4a;
+        --green-2: #14945c;
+        --green-soft: #d9f3e5;
+        --card: rgba(255, 255, 255, 0.78);
+        --shadow: 0 20px 60px rgba(15, 56, 36, 0.08);
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        color: var(--ink);
+        font-family: Manrope, ui-sans-serif, system-ui, sans-serif;
+        background:
+          radial-gradient(900px 420px at 8% -10%, rgba(20, 148, 92, 0.14), transparent 60%),
+          radial-gradient(700px 380px at 92% 8%, rgba(15, 122, 74, 0.10), transparent 62%),
+          linear-gradient(180deg, #fbfefc 0%, var(--bg) 46%, #f3faf5 100%);
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: inherit; text-decoration: none; }
+      .shell {
+        width: min(1120px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 22px 0 56px;
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 14px 18px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: rgba(255,255,255,0.72);
+        backdrop-filter: blur(14px);
+        box-shadow: 0 8px 28px rgba(18, 32, 24, 0.04);
+        animation: rise .7s cubic-bezier(.16,1,.3,1) both;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+      }
+      .dot {
+        width: 28px;
+        height: 28px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, var(--green), #39c47f);
+        box-shadow: 0 8px 18px rgba(15, 122, 74, 0.28);
+        position: relative;
+      }
+      .dot::after {
+        content: "";
+        position: absolute;
+        inset: 8px;
+        border-radius: 999px;
+        background: rgba(255,255,255,0.85);
+      }
+      .nav-links {
+        display: none;
+        gap: 22px;
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .nav-links a:hover { color: var(--green); }
+      .nav-cta {
+        border: 0;
+        border-radius: 999px;
+        background: var(--green);
+        color: #fff;
+        font: inherit;
+        font-size: 13px;
+        font-weight: 700;
+        padding: 10px 16px;
+        cursor: pointer;
+        box-shadow: 0 10px 24px rgba(15, 122, 74, 0.22);
+      }
+      .nav-cta:hover { background: var(--green-2); }
+      .hero {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 28px;
+        align-items: stretch;
+        margin-top: 34px;
+      }
+      .hero-copy {
+        padding: 18px 6px 8px;
+        animation: rise .8s .05s cubic-bezier(.16,1,.3,1) both;
+      }
+      .kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 12px;
+        border-radius: 999px;
+        background: var(--green-soft);
+        color: var(--green);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .kicker i {
+        width: 7px;
+        height: 7px;
+        border-radius: 999px;
+        background: var(--green);
+        box-shadow: 0 0 0 4px rgba(15,122,74,0.12);
+      }
+      h1 {
+        margin: 18px 0 14px;
+        font-family: "Instrument Serif", Georgia, serif;
+        font-weight: 400;
+        font-size: clamp(42px, 6vw, 68px);
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+      }
+      h1 em {
+        font-style: italic;
+        color: var(--green);
+      }
+      .lede {
+        margin: 0;
+        max-width: 34em;
+        color: var(--muted);
+        font-size: 17px;
+        line-height: 1.7;
+        font-weight: 500;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 28px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 46px;
+        padding: 0 18px;
+        border-radius: 14px;
+        font-size: 14px;
+        font-weight: 700;
+        border: 1px solid transparent;
+        transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+      }
+      .btn:hover { transform: translateY(-1px); }
+      .btn-primary {
+        background: var(--green);
+        color: #fff;
+        box-shadow: 0 14px 28px rgba(15,122,74,0.18);
+      }
+      .btn-primary:hover { background: var(--green-2); }
+      .btn-ghost {
+        background: #fff;
+        border-color: var(--line);
+        color: var(--ink);
+      }
+      .meta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 26px;
+      }
+      .chip {
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: #fff;
+        border: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .portrait {
+        position: relative;
+        border-radius: 30px;
+        padding: 22px;
+        background:
+          linear-gradient(180deg, rgba(255,255,255,0.92), rgba(255,255,255,0.72)),
+          var(--bg-2);
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+        animation: rise .85s .12s cubic-bezier(.16,1,.3,1) both;
+      }
+      .portrait::before {
+        content: "";
+        position: absolute;
+        width: 220px;
+        height: 220px;
+        right: -40px;
+        top: -50px;
+        border-radius: 999px;
+        background: rgba(20, 148, 92, 0.16);
+        filter: blur(8px);
+      }
+      .portrait-inner { position: relative; z-index: 1; }
+      .avatar {
+        width: 84px;
+        height: 84px;
+        border-radius: 28px;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(145deg, #19a463, #0d6a41);
+        color: #fff;
+        font-family: "Instrument Serif", Georgia, serif;
+        font-size: 34px;
+        box-shadow: 0 16px 36px rgba(15,122,74,0.25);
+      }
+      .portrait h2 {
+        margin: 18px 0 6px;
+        font-size: 28px;
+        letter-spacing: -0.03em;
+      }
+      .portrait p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.65;
+        font-size: 14px;
+        font-weight: 500;
+      }
+      .facts {
+        display: grid;
+        gap: 10px;
+        margin-top: 20px;
+      }
+      .fact {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 14px;
+        border-radius: 16px;
+        background: rgba(255,255,255,0.78);
+        border: 1px solid var(--line);
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .fact span:last-child { color: var(--green); text-align: right; }
+      .section {
+        margin-top: 42px;
+        animation: rise .9s .18s cubic-bezier(.16,1,.3,1) both;
+      }
+      .section-head {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 16px;
+      }
+      .section-head h3 {
+        margin: 0;
+        font-size: 24px;
+        letter-spacing: -0.03em;
+      }
+      .section-head p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+      .card {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        min-height: 168px;
+        padding: 18px;
+        border-radius: 22px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        box-shadow: 0 10px 30px rgba(18,32,24,0.04);
+        transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+      }
+      .card:hover {
+        transform: translateY(-3px);
+        border-color: rgba(15,122,74,0.22);
+        box-shadow: 0 18px 40px rgba(15,122,74,0.08);
+      }
+      .card .tag {
+        display: inline-flex;
+        width: fit-content;
+        padding: 5px 9px;
+        border-radius: 999px;
+        background: var(--green-soft);
+        color: var(--green);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+      }
+      .card strong {
+        font-size: 18px;
+        letter-spacing: -0.02em;
+      }
+      .card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.6;
+        font-weight: 500;
+        flex: 1;
+      }
+      .card .go {
+        color: var(--green);
+        font-size: 13px;
+        font-weight: 800;
+      }
+      .about {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 14px;
+      }
+      .panel {
+        padding: 22px;
+        border-radius: 24px;
+        background: #fff;
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow);
+      }
+      .panel h3 { margin: 0 0 12px; font-size: 22px; letter-spacing: -0.03em; }
+      .panel p {
+        margin: 0 0 12px;
+        color: var(--muted);
+        line-height: 1.75;
+        font-size: 15px;
+        font-weight: 500;
+      }
+      .list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 10px;
+      }
+      .list li {
+        display: grid;
+        grid-template-columns: 18px 1fr;
+        gap: 10px;
+        color: var(--ink);
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.55;
+      }
+      .list li::before {
+        content: "";
+        width: 10px;
+        height: 10px;
+        margin-top: 6px;
+        border-radius: 999px;
+        background: var(--green);
+        box-shadow: 0 0 0 4px rgba(15,122,74,0.12);
+      }
+      footer {
+        margin-top: 36px;
+        padding-top: 18px;
+        border-top: 1px solid var(--line);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 10px;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 600;
+      }
+      @keyframes rise {
+        from { opacity: 0; transform: translateY(16px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @media (max-width: 900px) {
+        .hero, .about, .grid { grid-template-columns: 1fr; }
+      }
+      @media (min-width: 820px) {
+        .nav-links { display: flex; }
+        .shell { width: min(1120px, calc(100% - 48px)); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation: none !important; transition: none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <nav class="nav" aria-label="Primary">
+        <div class="brand"><span class="dot" aria-hidden="true"></span><span>GongyiChuren</span></div>
+        <div class="nav-links">
+          <a href="#about">介绍</a>
+          <a href="#links">入口</a>
+          <a href="#now">正在做</a>
+        </div>
+        <a class="nav-cta" href="https://t.me/LonglongBig78bot" target="_blank" rel="noopener">联系我</a>
+      </nav>
+
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="kicker"><i></i> Personal Portal</div>
+          <h1>写工具的人，<em>也搭自己的基础设施</em></h1>
+          <p class="lede">
+            我是 GongyiChuren。北交大在读，正在考研；平时围绕 AI agent、自托管服务、
+            Linux 自动化和跨境工具链做东西。这里是统一入口，不堆废话。
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://me.gongyichuren.de/" target="_blank" rel="noopener">打开主页</a>
+            <a class="btn btn-ghost" href="https://github.com/GongyiChuren" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn btn-ghost" href="https://blog.gongyichuren.de/" target="_blank" rel="noopener">博客</a>
+          </div>
+          <div class="meta-row">
+            <span class="chip">AI · Agent</span>
+            <span class="chip">Self-hosted</span>
+            <span class="chip">Linux 自动化</span>
+            <span class="chip">考研中</span>
+          </div>
+        </div>
+
+        <aside class="portrait" aria-label="Profile card">
+          <div class="portrait-inner">
+            <div class="avatar" aria-hidden="true">G</div>
+            <h2>GongyiChuren</h2>
+            <p>个人门户 · 工具与服务导航 · 项目状态速览</p>
+            <div class="facts">
+              <div class="fact"><span>身份</span><span>学生 / Builder</span></div>
+              <div class="fact"><span>主线</span><span>Hermes · 自托管 · 工具站</span></div>
+              <div class="fact"><span>状态</span><span>考研 + 持续搭服务</span></div>
+              <div class="fact"><span>联系</span><span>@LonglongBig78bot</span></div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="section" id="about">
+        <div class="about">
+          <div class="panel">
+            <h3>一句话介绍</h3>
+            <p>
+              不喜欢空壳演示。更关心能长期跑的服务：agent 工作流、代理与订阅工具、
+              文档站、监控机器人，以及把这些东西接到自己的域名和自动化上。
+            </p>
+            <p>
+              做页面时偏好干净、有设计感、白底绿色系统；写工具时优先可部署、可自启、可复用。
+            </p>
+          </div>
+          <div class="panel">
+            <h3>现在关注</h3>
+            <ul class="list" id="now">
+              <li>考研主线推进</li>
+              <li>Hermes Agent 工作流与技能沉淀</li>
+              <li>ProxySudo / 自托管工具链</li>
+              <li>Kaoyan Wiki 与内容站点维护</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="links">
+        <div class="section-head">
+          <h3>入口</h3>
+          <p>常用站点与服务</p>
+        </div>
+        <div class="grid">
+          <a class="card" href="https://me.gongyichuren.de/" target="_blank" rel="noopener">
+            <span class="tag">HOME</span>
+            <strong>个人主页</strong>
+            <p>原 me 站入口：项目整理、联系方式、站点导航。</p>
+            <span class="go">打开 →</span>
+          </a>
+          <a class="card" href="https://blog.gongyichuren.de/" target="_blank" rel="noopener">
+            <span class="tag">BLOG</span>
+            <strong>博客</strong>
+            <p>笔记与更新，记录搭服务、修问题、做工具的过程。</p>
+            <span class="go">打开 →</span>
+          </a>
+          <a class="card" href="https://tools.gongyichuren.de/" target="_blank" rel="noopener">
+            <span class="tag">TOOLS</span>
+            <strong>工具站</strong>
+            <p>自托管工具集合，按功能快速跳转。</p>
+            <span class="go">打开 →</span>
+          </a>
+          <a class="card" href="https://me.gongyichuren.de/radar/" target="_blank" rel="noopener">
+            <span class="tag">RADAR</span>
+            <strong>技术雷达</strong>
+            <p>最近关注的 AI / 编程 / 开源信号。</p>
+            <span class="go">打开 →</span>
+          </a>
+          <a class="card" href="https://hermes.194589.xyz/" target="_blank" rel="noopener">
+            <span class="tag">AGENT</span>
+            <strong>Hermes</strong>
+            <p>Agent 与工作流入口，日常执行与自动化中枢。</p>
+            <span class="go">打开 →</span>
+          </a>
+          <a class="card" href="https://proxysudo.194589.xyz/" target="_blank" rel="noopener">
+            <span class="tag">PROXY</span>
+            <strong>ProxySudo</strong>
+            <p>代理相关项目与面板。</p>
+            <span class="go">打开 →</span>
+          </a>
+          <a class="card" href="https://github.com/GongyiChuren" target="_blank" rel="noopener">
+            <span class="tag">CODE</span>
+            <strong>GitHub</strong>
+            <p>公开仓库与实验项目。</p>
+            <span class="go">打开 →</span>
+          </a>
+          <a class="card" href="https://t.me/LonglongBig78bot" target="_blank" rel="noopener">
+            <span class="tag">CHAT</span>
+            <strong>Telegram Bot</strong>
+            <p>联系与通知入口：@LonglongBig78bot</p>
+            <span class="go">打开 →</span>
+          </a>
+          <a class="card" href="https://github.com/GongyiChuren/tg-watchbot" target="_blank" rel="noopener">
+            <span class="tag">PROJECT</span>
+            <strong>tg-watchbot</strong>
+            <p>Telegram 监听与推送相关项目。</p>
+            <span class="go">打开 →</span>
+          </a>
+        </div>
+      </section>
+
+      <footer>
+        <span>home.gongyichuren.de · personal portal</span>
+        <span>built for GongyiChuren · 2026</span>
+      </footer>
+    </div>
+  </body>
+</html>
